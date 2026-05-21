@@ -340,7 +340,7 @@ app.use("*", (req, res) => {
 const port = process.env.PORT || 4000;
 
 // Start server
-if (process.env.NODE_ENV !== "test") {
+if (process.env.NODE_ENV !== "test" && !process.env.VERCEL) {
   server = app.listen(port, "0.0.0.0", () => {
     logger.info("Server running", { port, host: "0.0.0.0" });
   });
