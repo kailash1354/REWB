@@ -154,6 +154,14 @@ const allowedOrigins = [
 ].map(normalizeOrigin);
 
 const uniqueAllowedOrigins = [...new Set(allowedOrigins)];
+const vercelPreviewPattern =
+  /^https:\/\/rewf(?:-[a-z0-9-]+)?(?:-kailashaghav1354-4994s-projects)?\.vercel\.app$/i;
+
+const isTrustedVercelFrontendOrigin = (origin = "") => {
+  const normalized = normalizeOrigin(origin);
+  return vercelPreviewPattern.test(normalized);
+};
+
 logger.info("Server starting", {
   environment: process.env.NODE_ENV || "development",
   port: process.env.PORT || 4000,
@@ -168,6 +176,10 @@ const corsOptions = {
     if (!origin) return callback(null, true);
 
     if (uniqueAllowedOrigins.includes(normalizeOrigin(origin))) {
+      return callback(null, true);
+    }
+
+    if (isTrustedVercelFrontendOrigin(origin)) {
       return callback(null, true);
     }
 
